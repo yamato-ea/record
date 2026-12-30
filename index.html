@@ -150,4 +150,5 @@ const get=()=>fetch('data.json?t='+Math.floor(Date.now()/6e4),{cache:'no-store'}
 const links=()=>fetch('links.json?t='+Math.floor(Date.now()/6e4),{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
 const stats=()=>fetch('stats.json?t='+Math.floor(Date.now()/6e4),{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
 Promise.all([get(),links(),stats()]).then(([d,l,t])=>{d.links=l&&typeof l=='object'?l:{};d.stats=t&&typeof t=='object'?t:{};start(d);setInterval(()=>get().then(n=>{if(n.ms!==d.ms)location.reload()}).catch(()=>{}),18e5)}).catch(e=>{console.error(e);const m=document.querySelector('#msg');if(m)m.textContent='数字を読み込めませんでした。時間をおいて開き直してください。'});
-}</script></body></html>
+}</script>
+<script data-goatcounter="https://yamato-ea.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
