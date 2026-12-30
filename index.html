@@ -106,7 +106,7 @@ return`<section class="g"><div class="w goal"><div><h2>ステップ1の達成率
 const EC={Almanac:'#436a9e',Aurora:'#9d5ea1',Recoil:'#488d83',Ascent:'#ca8229',Vane:'#4d9bb8',Rebound:'#8f7442',Torrent:'#675aaf',Ricochet:'#bd6391',Comet:'#698f47',Tailwind:'#3b4967',Flare:'#b67d3f'};
 /* リンク先は links.json の一覧から。note と ゴゴジャンの https だけ通す */
 const lk=(n,k)=>{const x=k=='ft'?{}:(D.links||{})[n]||{},ok=(u,h)=>{try{const v=new URL(u);return v.protocol=='https:'&&(v.hostname==h||v.hostname.endsWith('.'+h))?v.href.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'):''}catch(e){return''}};
-return[['note','note.com','note'],['gogojungle','gogojungle.co.jp','ゴゴジャン']].map(([a,h,t])=>{const u=ok(x[a],h);return u?`<a class="lk" href="${u}" target="_blank" rel="noopener" aria-label="${n}を${t}で見る（新しいタブ）">${t}で見る<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M3.5 2H10v6.500M10 2L2 10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>`:''}).join('')};
+return[['note','note.com','note'],['gogojungle','gogojungle.co.jp','ゴゴジャン']].map(([a,h,t])=>{const u=ok(x[a],h);return u?`<a class="lk" data-gc="${a}-${n}" href="${u}" target="_blank" rel="noopener" aria-label="${n}を${t}で見る（新しいタブ）">${t}で見る<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M3.5 2H10v6.500M10 2L2 10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>`:''}).join('')};
 /* EAごとの銘柄（stats.json の sym）。tsym は1回ごとの結果に出す名前で、届いていない時は1つの銘柄だけのEAにだけ付ける */
 const sy=n=>(((D.stats||{})[n]||{}).sym||[]).map(s=>s.replace(/&/g,'&amp;')),tsym=t=>t[6]||(sy(t[1]).length==1?sy(t[1])[0]:''),ss=n=>{const a=sy(n);return a.length>20?a.length+'通貨ペア':a.length>2?a[0]+' ほか'+(a.length-1)+'つ':a.join('・')};
 /* EAごとのPF。1回ごとの結果（tr）から出す。回数が合わない時は出さない */
@@ -161,4 +161,6 @@ const links=()=>fetch('links.json?t='+Math.floor(Date.now()/6e4),{cache:'no-stor
 const stats=()=>fetch('stats.json?t='+Math.floor(Date.now()/6e4),{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
 Promise.all([get(),links(),stats()]).then(([d,l,t])=>{d.links=l&&typeof l=='object'?l:{};d.stats=t&&typeof t=='object'?t:{};start(d);setInterval(()=>get().then(n=>{if(n.ms!==d.ms)location.reload()}).catch(()=>{}),18e5)}).catch(e=>{console.error(e);const m=document.querySelector('#msg');if(m)m.textContent='数字を読み込めませんでした。時間をおいて開き直してください。'});
 }</script>
-<script data-goatcounter="https://yamato-ea.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
+<script data-goatcounter="https://yamato-ea.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>/* noteやゴゴジャンのボタンが押された回数を数える（GoatCounterの「イベント」。例：click-note-Recoil） */
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-gc]'),g=window.goatcounter;if(a&&g&&g.count)g.count({path:'click-'+a.dataset.gc,title:a.getAttribute('aria-label')||'',event:true})},true);</script></body></html>
