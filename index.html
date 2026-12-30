@@ -83,7 +83,7 @@ footer{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 <div><div class="bar"><span class="s" id="cap"></span><div class="seg"><button id="u-yen" aria-pressed="true">損益（円）</button><button id="u-pips" aria-pressed="false">pips</button></div></div>
 <div class="plot"><svg id="ch" role="img" aria-label="累計の推移"></svg><div class="tip" id="tip" hidden></div></div></div></div></div><div class="scene" id="scene" aria-hidden="true"></div></div>
 <main id="main" role="tabpanel"></main>
-<footer><div class="w"><div><h2>公開していないもの</h2><p>売買の時刻と向き・ロット・ルールは載せていません。</p></div><div><h2>数字の数え方</h2><p>上の合計と日ごとのpipsは、為替の取引だけの合計です。金・株価指数・仮想通貨のpipsは、EAごとと1回ごとの結果にだけ出しています。単品EAとTWIN EDGE（ナンピンEA）は、同じ口座で動く購入EAの損益と、別の口座の分を含みません。</p></div><div><h2>ご注意</h2><p>始めて日が浅く回数が少ないため、勝率やPFは今後大きく変わります。過去の成績は将来の利益を約束しません。売買をすすめるページではありません。<span id="ad" hidden>noteとゴゴジャンのリンク先には、作者の有料の記事や商品が含まれます。</span></p></div></div></footer>
+<footer><div class="w"><div><h2>公開していないもの</h2><p>売買の時刻と向き・ロット・ルールは載せていません。</p></div><div><h2>数字の数え方</h2><p>上の合計と日ごとのpipsは、為替の取引だけの合計です。金・株価指数・仮想通貨のpipsは、EAごとと1回ごとの結果にだけ出しています。別のEAに合体させてやめたEAの取引は、合体先に足しています（Recoilに2回、Auroraに1回）。単品EAとTWIN EDGE（ナンピンEA）は、同じ口座で動く購入EAの損益と、別の口座の分を含みません。</p></div><div><h2>ご注意</h2><p>始めて日が浅く回数が少ないため、勝率やPFは今後大きく変わります。過去の成績は将来の利益を約束しません。売買をすすめるページではありません。<span id="ad" hidden>noteとゴゴジャンのリンク先には、作者の有料の記事や商品が含まれます。</span></p></div></div></footer>
 <script>{
 const start=D=>{
 const $=s=>document.querySelector(s),f=(v,n=0)=>Math.abs(v).toLocaleString('ja-JP',{minimumFractionDigits:n,maximumFractionDigits:n});
