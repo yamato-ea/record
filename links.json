@@ -46,5 +46,51 @@
   "Comet": {
     "note": "",
     "gogojungle": ""
+  },
+  "Atlantis": {
+    "shop": "https://www.miikun-fx.com/shop/product/atlantisexplosive/?aff=177",
+    "forward": "https://miikun-fx.com/atlantisexplosive/"
+  },
+  "Tide": {
+    "shop": "https://www.miikun-fx.com/shop/product/tideexplosive/?aff=177",
+    "forward": "https://miikun-fx.com/tideexplosive/"
+  },
+  "Orca": {
+    "shop": "https://www.miikun-fx.com/shop/product/orcaexplosive/?aff=177",
+    "forward": "https://miikun-fx.com/orcaexplosive/"
+  },
+  "_author": {
+    "x": "https://x.com/miiiikun85",
+    "youtube": "https://www.youtube.com/@miikun_myeabook",
+    "blog": "https://miikun-fx.com/",
+    "note": "https://note.com/myeabook",
+    "shop": "https://www.miikun-fx.com/shop/?aff=177"
+  },
+  "Triton": {
+    "forward": "https://miikun-fx.com/tritonexplosive/"
+  },
+  "GoldRise": {
+    "forward": "https://miikun-fx.com/goldriseexplosive/"
+  },
+  "Calm": {
+    "forward": "https://miikun-fx.com/calmexplosive/"
+  },
+  "Surf": {
+    "forward": "https://miikun-fx.com/surfexplosive/"
+  },
+  "Surf V2": {
+    "forward": "https://miikun-fx.com/surfexplosive_v2/"
+  },
+  "Zeus": {
+    "forward": "https://miikun-fx.com/zeusexplosive/"
+  },
+  "Dolphin": {
+    "forward": "https://miikun-fx.com/dolphinexplosive/"
+  },
+  "Pirates": {
+    "forward": "https://miikun-fx.com/piratesexplosive/"
+  },
+  "Lakeside": {
+    "forward": "https://miikun-fx.com/lakesideexplosive/"
   }
 }
